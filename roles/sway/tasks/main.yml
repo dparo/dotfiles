@@ -31,6 +31,7 @@
           - SwayOSD # Repository: terra (Not available in stadard repos)
           - swappy # Wayland native snapshot editing tool, inspired by Snappy on macOS
           - noctalia
+          - luciole-nightly
         state: present
       become: true
 
@@ -68,3 +69,17 @@
         dest: "{{ ansible_facts['user_dir'] }}/.config/xdg-desktop-portal-wlr"
         state: link
         force: true
+
+
+    - name: Set luciole as the default file picker portal
+      ansible.builtin.file:
+        src: "{{ role_path }}/files/xdg-desktop-portal/sway-portals.conf"
+        dest: "{{ ansible_facts['user_dir'] }}/.config/xdg-desktop-portal/sway-portals.conf"
+        state: link
+        force: true
+
+    - name: Restart XDG Desktop Portal
+      ansible.builtin.systemd_service:
+        name: xdg-desktop-portal.service
+        state: restarted
+        scope: user
