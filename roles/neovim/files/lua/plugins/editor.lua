@@ -45,7 +45,22 @@ return {
     --         require("colorizer").setup {}
     --     end,
     -- },
-    { "echasnovski/mini.nvim", version = false },
+    { "echasnovski/mini.nvim",
+        version = false,
+        config = function()
+            require('mini.align').setup({
+                mappings = {
+                  start = 'ga',
+                  start_with_preview = 'gA',
+                },
+                options = {
+                  split_pattern = '',
+                  justify_side = 'left',
+                  merge_delimiter = '',
+                },
+            })
+        end,
+    },
 
     -- Better quickfix window in Neovim, polish old quickfix window.
     { "kevinhwang91/nvim-bqf" },
@@ -198,8 +213,6 @@ return {
     ----
     ---- Plugins for cursor motion or for text editing
     ----
-    { "junegunn/vim-easy-align" },
-
     { "tpope/vim-repeat" },
 
     -- "Jetpack" like movement within the buffer. Quickly jump where you want to go

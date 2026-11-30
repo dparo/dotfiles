@@ -375,9 +375,6 @@ local function setup_plugins()
 
     nimap({ "<M-p>" }, exec_cmd 'lua require("telescope").extensions.neoclip.default()')
 
-    -- Align text
-    nvmap("ga", "<Plug>(EasyAlign)", remappable_opts)
-
     -- Trouble plugin
 
     nmap({ "<leader>xx", "<leader>lx" }, exec_cmd "Trouble diagnostics")
