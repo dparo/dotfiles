@@ -83,3 +83,37 @@
         name: xdg-desktop-portal.service
         state: restarted
         scope: user
+
+    - name: Symlink Luciole as dbus-1 service for opening directories
+      ansible.builtin.file:
+        src: "/usr/share/dbus-1/services/dev.noctalia.luciole.FileManager1.service"
+        dest: "{{ ansible_facts['user_dir'] }}/.local/share/dbus-1/services/org.freedesktop.FileManager1.service"
+        state: link
+
+    - name: Read the default directory handler from GIO
+      ansible.builtin.command:
+        argv: [gio, mime, inode/directory]
+      environment:
+        LC_ALL: C
+      register: gio_directory_handler
+      changed_when: false
+      check_mode: false
+
+    - name: Set Luciole as the GIO directory handler
+      ansible.builtin.command:
+        argv: [gio, mime, inode/directory, dev.noctalia.luciole.desktop]
+      when: >-
+        not (gio_directory_handler.stdout_lines | first | default(''))
+        .endswith(': dev.noctalia.luciole.desktop')
+
+    - name: Read the default directory handler from XDG
+      ansible.builtin.command:
+        argv: [xdg-mime, query, default, inode/directory]
+      register: xdg_directory_handler
+      changed_when: false
+      check_mode: false
+
+    - name: Set Luciole as the XDG directory handler
+      ansible.builtin.command:
+        argv: [xdg-mime, default, dev.noctalia.luciole.desktop, inode/directory]
+      when: (xdg_directory_handler.stdout | trim) != 'dev.noctalia.luciole.desktop'
