@@ -73,6 +73,10 @@ if status is-interactive
         /usr/bin/fzf --fish | source
     end
 
+    if command -sq csvjson
+        alias csv2json 'command csvjson -I --blanks'
+    end
+
     # if builtin type /usr/bin/atuin 1> /dev/null 2> /dev/null
     #     /usr/bin/atuin init fish  --disable-up-arrow | source
     # end
