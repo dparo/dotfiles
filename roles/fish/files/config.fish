@@ -73,8 +73,13 @@ if status is-interactive
         /usr/bin/fzf --fish | source
     end
 
-    if command -sq csvjson
-        alias csv2json 'command csvjson -I --blanks'
+    if builtin type /usr/bin/mlr 1> /dev/null 2> /dev/null
+        function csv2json
+            command mlr --icsv --ojson -S $argv cat
+        end
+        function tsv2json
+            command mlr --icsv --ifs tab --ojson -S $argv cat
+        end
     end
 
     # if builtin type /usr/bin/atuin 1> /dev/null 2> /dev/null
