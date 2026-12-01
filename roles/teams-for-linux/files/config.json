@@ -24,7 +24,7 @@
       "speakingIndicator": true
     },
     "video": {
-      "menuEnabled": true
+      "menuEnabled": false
     }
   }
 }
