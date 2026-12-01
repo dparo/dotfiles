@@ -70,6 +70,12 @@
         state: link
         force: true
 
+    - name: Create xdg-desktop-portal config dir
+      ansible.builtin.file:
+        path: "{{ ansible_facts['user_dir'] }}/.config/xdg-desktop-portal"
+        state: directory
+        mode: "0755"
+
 
     - name: Set luciole as the default file picker portal
       ansible.builtin.file:
