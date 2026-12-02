@@ -39,5 +39,6 @@
           - rpmconf
           - symlinks
           - remove-retired-packages
+          - clean-rpm-gpg-pubkey
         state: latest
       become: True
