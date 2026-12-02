@@ -20,6 +20,7 @@
     - dnf
     - yum_repos
     - nvidia
+    - kmscon
 
     # Base dependencies to keep bootstrapping the dotfiles
     - base_os_deps

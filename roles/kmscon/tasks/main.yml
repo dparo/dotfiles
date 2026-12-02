@@ -1,0 +1,14 @@
+---
+- name: KMSCON
+  tags:
+    - kmscon
+  block:
+
+    # TODO:
+    # sudo systemctl mask kmsconvt@tty1.service
+    # sudo systemctl enable --now getty@tty1.service
+
+    # TODO: Populate configuration /etc/kmscon/kmscon.conf
+
+    # TODO: Mask Display Manager
+
