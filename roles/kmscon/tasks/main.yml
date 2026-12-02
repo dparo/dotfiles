@@ -4,11 +4,31 @@
     - kmscon
   block:
 
+    # See: https://discussion.fedoraproject.org/t/modernizing-the-console-with-kmscon/203482
+
+    # KMSCON launches a graphical interface, holding the graphical device
+    # kmscon-launch-gui can release the device to run external compositor
+    # Problem: releasing the device works, but wlroots based compositors do not properly
+    # subscribe as consumer to Super+keys at the kernel level. Pressing Super+Arrows
+    # is registed both from wlroots compositor and KMSCON at the same time if active
+    # This fix disables KMSCON on the TTY used for login into a graphical session,
+    # thus avoiding the problem altogther wile waiting for a proper fix.
+
+    # Explanation: https://discussion.fedoraproject.org/t/autologin-and-sway-spin/181357
+    #
+    # kmscon-launch-gui does not block kernel-level VT switching when Alt is held alongside Super + Arrow
+    # keys, or if Sway/logind passes raw VT-switch keycodes through. In Fedora 45, kmscon replaces the
+    # legacy kernel console (fbcon), and kmscon-launch-gui simply sends an escape sequence to tell kmscon
+    # to drop DRM master so Sway can take over the GPU. However, the underlying Linux
+    # kernel/systemd-logind VT switching bindings (Alt+Left / Alt+Right for previous/next TTY) remain
+    # active if Alt is triggered or if kmscon is still intercepting input on that seat
+
+
     # TODO:
     # sudo systemctl mask kmsconvt@tty1.service
     # sudo systemctl enable --now getty@tty1.service
 
     # TODO: Populate configuration /etc/kmscon/kmscon.conf
 
-    # TODO: Mask Display Manager
+    # TODO: Mask Display Manager gdm
 
