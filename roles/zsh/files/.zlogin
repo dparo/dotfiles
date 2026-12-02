@@ -48,25 +48,24 @@ if test "$AUTO_START_GRAPHICAL_SESSION" -eq 1 \
     # if test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/startplasma-wayland; then
     #     exec /usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
     # fi
-    if test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway; then
-        exec start-sway
-    fi
-    if test "$USE_WAYLAND" -eq 1 && uwsm check may-start && uwsm select; then
+    if test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway && test -x /usr/bin/kmscon-launch-gui; then
+        exec kmscon-launch-gui start-sway
+    elif test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway ; then
         exec systemd-cat -t uwsm_start uwsm start hyprland.desktop
-    fi
-
-    # Refetch the DISPLAY env variable from systemd
-    eval "export $(systemctl --user show-environment | grep -E '^DISPLAY=:[0-9]+$')" 1> /dev/null 2> /dev/null
-
-
-    mkdir -p "/tmp/$USER"
-
-    # Test connection to Xserver. If it's already running do not create a new one
-    if test -z "$DISPLAY" || ! timeout 1s xset q 1> /dev/null 2> /dev/null; then
-        if test -x "${XDG_CONFIG_HOME-:$HOME/.config}/xorg/startx"; then
-            exec "${XDG_CONFIG_HOME-:$HOME/.config}/xorg/startx"
-        fi
     else
-        echo "Xorg is already running at DISPLAY=$DISPLAY"
+        # Refetch the DISPLAY env variable from systemd
+        eval "export $(systemctl --user show-environment | grep -E '^DISPLAY=:[0-9]+$')" 1> /dev/null 2> /dev/null
+
+
+        mkdir -p "/tmp/$USER"
+
+        # Test connection to Xserver. If it's already running do not create a new one
+        if test -z "$DISPLAY" || ! timeout 1s xset q 1> /dev/null 2> /dev/null; then
+            if test -x "${XDG_CONFIG_HOME-:$HOME/.config}/xorg/startx"; then
+                exec "${XDG_CONFIG_HOME-:$HOME/.config}/xorg/startx"
+            fi
+        else
+            echo "Xorg is already running at DISPLAY=$DISPLAY"
+        fi
     fi
 fi
