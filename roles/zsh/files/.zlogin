@@ -34,7 +34,7 @@ fi
 
 
 
-AUTO_START_GRAPHICAL_SESSION=1
+AUTO_START_GRAPHICAL_SESSION=0
 USE_WAYLAND=1
 
 
@@ -49,7 +49,11 @@ if test "$AUTO_START_GRAPHICAL_SESSION" -eq 1 \
     #     exec /usr/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland
     # fi
     if test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway && test -x /usr/bin/kmscon-launch-gui; then
-        exec kmscon-launch-gui start-sway
+        if [ "$TERM" = "kmscon" ] || { [ -n "$XDG_VTNR" ] && [[ "$(tty)" == /dev/pts/* ]]; }; then
+            exec kmscon-launch-gui start-sway
+        else
+            exec sway
+        fi
     elif test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway ; then
         exec systemd-cat -t uwsm_start uwsm start hyprland.desktop
     else
