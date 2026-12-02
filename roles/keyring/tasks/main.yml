@@ -4,29 +4,60 @@
     - keyring
     - gnome-keyring
   block:
-    - name: Install
+    - name: Remove gnome-keyring
       ansible.builtin.dnf:
         name:
           - gnome-keyring
+          - gnome-keyring-pam
+        state: absent
+      become: true
+
+    - name: Install
+      ansible.builtin.dnf:
+        name:
+          - oo7-daemon
+          - oo7-portal
           - seahorse
         state: present
       become: true
 
-    - name: Enable keyring service
+    # - name: Enable gnome-keyring service
+    #   ansible.builtin.systemd:
+    #     name: gnome-keyring-daemon.service
+    #     enabled: true
+    #     scope: user
+    #   when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
+
+    # - name: Enable gnome-keyring socket
+    #   ansible.builtin.systemd:
+    #     name: gnome-keyring-daemon.socket
+    #     enabled: true
+    #     scope: user
+    #   when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
+
+    # - name: Unlock gnome-keyring on login
+    #   ansible.builtin.lineinfile:
+    #     path: /etc/pam.d/login
+    #     line: "{{ item.line }}"
+    #     regexp: "{{ item.regexp }}"
+    #     create: false
+    #   when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
+    #   become: true
+    #   loop:
+    #     - regexp: ^auth\s+optional\s+pam_gnome_keyring.so$
+    #       line: auth optional pam_gnome_keyring.so
+    #     - regexp: ^session\s+optional\s+pam_gnome_keyring.so auto_start$
+    #       line: session optional pam_gnome_keyring.so auto_start
+
+
+    - name: Enable oo7-daemon.service
       ansible.builtin.systemd:
-        name: gnome-keyring-daemon.service
+        name: oo7-daemon.service
         enabled: true
         scope: user
       when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
 
-    - name: Enable keyring socket
-      ansible.builtin.systemd:
-        name: gnome-keyring-daemon.socket
-        enabled: true
-        scope: user
-      when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
-
-    - name: Unlock keyring on login
+    - name: Unlock oo7-keyring on login
       ansible.builtin.lineinfile:
         path: /etc/pam.d/login
         line: "{{ item.line }}"
@@ -35,7 +66,7 @@
       when: ansible_facts['env']['RUNNING_INSIDE_DOCKER'] is undefined
       become: true
       loop:
-        - regexp: ^auth\s+optional\s+pam_gnome_keyring.so$
-          line: auth optional pam_gnome_keyring.so
-        - regexp: ^session\s+optional\s+pam_gnome_keyring.so auto_start$
-          line: session optional pam_gnome_keyring.so auto_start
+        - regexp: ^auth\s+optional\s+pam_oo7.so$
+          line: auth optional pam_oo7.so
+        - regexp: ^session\s+optional\s+pam_oo7.so auto_start$
+          line: session optional pam_oo7.so auto_start
