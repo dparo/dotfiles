@@ -3,6 +3,10 @@
   tags:
     - kmscon
   block:
+    - name: "TODO: Implement me"
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts['hostname'] }}"
+
 
     # See: https://discussion.fedoraproject.org/t/modernizing-the-console-with-kmscon/203482
 
