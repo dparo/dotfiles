@@ -2,6 +2,7 @@
 - name: Atuin
   tags:
     - atuin
+    - never
   block:
     - name: Install
       ansible.builtin.dnf:
