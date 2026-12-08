@@ -2,6 +2,13 @@
   tags:
     - ghostty
   block:
+    - name: Install (Terra repository)
+      ansible.builtin.dnf:
+        name:
+          - ghostty
+        state: present
+      become: True
+
     - name: Symlink config
       ansible.builtin.file:
         src: "{{ role_path }}/files/config/ghostty"
