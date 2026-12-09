@@ -17,6 +17,7 @@
         name:
           - oo7-daemon
           - oo7-portal
+          - pam_oo7
           - seahorse
         state: present
       become: true
