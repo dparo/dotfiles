@@ -25,6 +25,16 @@ return {
             vim.g.mkdp_filetypes = { "markdown", "plantuml", "dot" }
         end,
     },
+    {
+        'brianhuster/live-preview.nvim',
+        dependencies = {
+            -- You can choose one of the following pickers
+            'nvim-telescope/telescope.nvim',
+            'ibhagwan/fzf-lua',
+            'echasnovski/mini.pick',
+            'folke/snacks.nvim',
+        },
+    },
     -- {
     --     "OXY2DEV/markview.nvim",
     --     lazy = false,
