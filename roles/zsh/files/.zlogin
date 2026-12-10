@@ -29,7 +29,7 @@ if test -x /usr/local/bin/intune-fix-pwquality.sh; then
     #
     # chown -R "$user:$user" /run/intune/"$uid"
 
-    sudo /usr/local/bin/intune-fix-pwquality.sh "$UID" "$USER"
+    sudo /usr/local/bin/intune-fix-pwquality.sh "$(id -u)" "$USER"
 fi
 
 
