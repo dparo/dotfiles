@@ -1,44 +1,159 @@
 #!/usr/bin/env bash
 
 
-set -x
+#!/usr/bin/env bash
+
+set -euo pipefail
 
 DOWNLOAD=0
+MUSIC_DIR="$HOME/Music"
+DOWNLOAD_DIR="/tmp/$USER/mpd/yt-dlp"
 
-watch_link="$(curl -s --url-query "search_query=$*" https://www.youtube.com/results | grep -Eo '/watch\?v=.{11}' | head -n1)"
-yt_link="https://music.youtube.com$watch_link"
+mpd_command() {
+    {
+        printf '%s\n' "$@"
+        printf 'close\n'
+    } | nc localhost 6600
+}
 
-id="$(yt-dlp --get-id "$yt_link")"
-title="$(yt-dlp --get-title "$yt_link")"
+# Dependencies: yt-dlp, jq, mpc, curl, notify-send
 
+# Search YouTube using yt-dlp.
+search_json="$(yt-dlp \
+    --flat-playlist \
+    --dump-single-json \
+    --no-warnings \
+    "ytsearch1:$*")"
 
-if [ "$DOWNLOAD" -eq 1 ]; then
-    notify-send  -i emblem-music-symbolic "Fetching song. Please wait..."
-    mkdir -p "/tmp/$USER/mpd/yt-dlp"
-    pushd "/tmp/$USER/mpd/yt-dlp" || exit 1
-    if [ ! -f "$id.mp3" ]; then
-        yt-dlp --embed-metadata --embed-thumbnail -f bestaudio -x --audio-format mp3 --audio-quality 320k "$yt_link" -o '%(id)s.%(ext)s'
-    fi
+id="$(jq -r '.entries[0].id // empty' <<< "$search_json")"
 
-    ln --force -s "/tmp/$USER/mpd/yt-dlp" "$HOME/Music/yt-dlp"
-    mpc update
-    sleep 1
-
-    # TODO: Technically it should be possible to use file:///tmp/$USER/mpd/yt-dlp/{}.mp3 ,
-    #       and avoid the symlink. However mpc generates access denied.
-    mpc insert "yt-dlp/$id.mp3"
-    popd || exit 1
-else
-    raw_link="$(yt-dlp -f bestaudio --get-url "$yt_link")"
-    mpc insert "$raw_link"
+if [[ -z "$id" ]]; then
+    notify-send "No YouTube results found."
+    exit 1
 fi
 
-notify-send -i emblem-music-symbolic "Playing: $title"
+yt_link="https://music.youtube.com/watch?v=$id"
 
-# `mpc insert` inserts the song after the currently playing song
+# Fetch metadata once.
+info="$(yt-dlp \
+    --no-warnings \
+    --no-playlist \
+    --skip-download \
+    --dump-single-json \
+    "$yt_link")"
+
+get_field() {
+    jq -r "$1 // empty" <<< "$info"
+}
+
+title="$(get_field '.title')"
+artist="$(jq -r '
+    .artist //
+    (.artists | if type == "array" then join(", ") else . end) //
+    .creator //
+    .uploader //
+    empty
+' <<< "$info")"
+
+album="$(get_field '.album')"
+genre="$(jq -r '
+    .genre // (.genres[0] // empty)
+' <<< "$info")"
+year="$(jq -r '
+    (.release_year // empty) |
+    tostring
+' <<< "$info")"
+
+# Fall back to upload year.
+if [[ -z "$year" ]]; then
+    year="$(jq -r '.upload_date[0:4] // empty' <<< "$info")"
+fi
+
+add_metadata() {
+    local song_id="$1"
+
+    local commands=(
+        "addtagid \"$song_id\" \"Title\" \"$title\""
+    )
+
+    [[ -n "$artist" ]] && \
+        commands+=("addtagid \"$song_id\" \"Artist\" \"$artist\"")
+
+    [[ -n "$album" ]] && \
+        commands+=("addtagid \"$song_id\" \"Album\" \"$album\"")
+
+    [[ -n "$genre" ]] && \
+        commands+=("addtagid \"$song_id\" \"Genre\" \"$genre\"")
+
+    [[ -n "$year" ]] && \
+        commands+=("addtagid \"$song_id\" \"Date\" \"$year\"")
+
+    {
+        printf '%s\n' "${commands[@]}"
+        printf 'close\n'
+    } | nc localhost 6600
+}
+
+if [[ "$DOWNLOAD" -eq 1 ]]; then
+
+    notify-send -i emblem-music-symbolic \
+        "Fetching song. Please wait..."
+
+    mkdir -p "$DOWNLOAD_DIR"
+
+    if [[ ! -f "$DOWNLOAD_DIR/$id.mp3" ]]; then
+        yt-dlp \
+            --embed-metadata \
+            --embed-thumbnail \
+            -f bestaudio \
+            -x \
+            --audio-format mp3 \
+            --audio-quality 320k \
+            "$yt_link" \
+            -o "$DOWNLOAD_DIR/%(id)s.%(ext)s"
+    fi
+
+    ln -sfn "$DOWNLOAD_DIR" "$MUSIC_DIR/yt-dlp"
+
+    mpc update yt-dlp
+
+    # Give MPD a moment to discover the new file.
+    sleep 1
+
+    mpc insert "yt-dlp/$id.mp3"
+
+else
+
+    # Get the direct audio URL.
+    raw_link="$(yt-dlp \
+        --no-warnings \
+        -f bestaudio \
+        --get-url \
+        "$yt_link")"
+
+    # Insert immediately after the currently playing song.
+    # addid returns a stable queue-entry ID.
+    response="$(mpd_command \
+    "addid \"$raw_link\"")"
+
+    song_id="$(sed -n 's/^Id: //p' <<< "$response" | head -n1)"
+
+    if [[ -z "$song_id" ]]; then
+        echo "Failed to add stream to MPD." >&2
+        exit 1
+    fi
+
+    # Inject YouTube metadata into the remote queue entry.
+    add_metadata "$song_id"
+
+fi
+
+notify-send -i emblem-music-symbolic \
+    "Playing: $title" \
+    "${artist:-YouTube}"
+
+# Preserve the original behavior:
+# play current song, then advance to the newly inserted one.
 mpc play
 mpc next
 
-
-# Play last added song to the queue after a `mpc add` (mpc add adds the song at the end of the queue)
-# mpc play "$(mpc -f "%position%" playlist | tail -n 1)"
