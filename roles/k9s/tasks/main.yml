@@ -5,34 +5,44 @@
     - kubernetes
     - k9s
   block:
-    - name: Create install dir
-      ansible.builtin.file:
-        path: "{{ ansible_facts['user_dir'] }}/opt/k9s"
-        state: directory
-        mode: "0755"
-    - name: Check latest k9s release
-      ansible.builtin.uri:
-        url: https://api.github.com/repos/derailed/k9s/releases/latest
-        return_content: true
-      register: rel
-
-    # https://github.com/derailed/k9s/releases/download/v0.28.2/k9s_Linux_amd64.tar.gz
-    - name: Download and unpack k9s {{ rel['json']['tag_name'] }}
-      ansible.builtin.unarchive:
-        src: "https://github.com/derailed/k9s/releases/download/{{ rel['json']['tag_name'] }}/k9s_Linux_amd64.tar.gz"
-        dest: "{{ ansible_facts['user_dir'] }}/opt/k9s"
-        remote_src: true
-
-    - name: Symlink binaries
-      ansible.builtin.file:
-        src: "{{ ansible_facts['user_dir'] }}/opt/k9s/{{ item }}"
-        dest: "{{ ansible_facts['user_dir'] }}/.local/bin/{{ item }}"
-        state: link
-      loop:
-        - k9s
-
     - name: Symlink config
       ansible.builtin.file:
         src: "{{ role_path }}/files"
         dest: "{{ ansible_facts['user_dir'] }}/.config/k9s"
-        state: link
+        state: lin
+    - name: Install (Fedora repository)
+      ansible.builtin.dnf:
+        name:
+          - k9s
+        state: present
+      become: True
+
+    - name: Install from github
+      when: False
+      block:
+      - name: Create install dir
+        ansible.builtin.file:
+          path: "{{ ansible_facts['user_dir'] }}/opt/k9s"
+          state: directory
+          mode: "0755"
+      - name: Check latest k9s release
+        ansible.builtin.uri:
+          url: https://api.github.com/repos/derailed/k9s/releases/latest
+          return_content: true
+        register: rel
+
+      # https://github.com/derailed/k9s/releases/download/v0.28.2/k9s_Linux_amd64.tar.gz
+      - name: Download and unpack k9s {{ rel['json']['tag_name'] }}
+        ansible.builtin.unarchive:
+          src: "https://github.com/derailed/k9s/releases/download/{{ rel['json']['tag_name'] }}/k9s_Linux_amd64.tar.gz"
+          dest: "{{ ansible_facts['user_dir'] }}/opt/k9s"
+          remote_src: true
+
+      - name: Symlink binaries
+        ansible.builtin.file:
+          src: "{{ ansible_facts['user_dir'] }}/opt/k9s/{{ item }}"
+          dest: "{{ ansible_facts['user_dir'] }}/.local/bin/{{ item }}"
+          state: link
+        loop:
+          - k9s
+
