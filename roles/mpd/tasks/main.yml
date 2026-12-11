@@ -17,13 +17,12 @@
         state: present
       become: true
 
-    - name: Install spotdl
-      ansible.builtin.pip:
-        name:
-          - spotdl
-        state: present
-        version: 4.4.1
-
+    # - name: Install spotdl
+    #   ansible.builtin.pip:
+    #     name:
+    #       - spotdl
+    #     state: present
+    #     version: 4.4.1
 
     - name: Create items
       ansible.builtin.file:
