@@ -5,7 +5,7 @@
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
     "modules-right": [
         "network", "memory", "cpu", "disk#root", "disk#home",
-        "pulseaudio", "pulseaudio#microphone", "battery", "custom/notification", "clock", "tray"
+        "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray", "custom/notification"
     ],
     "custom/power": {
         "format": "",
@@ -77,7 +77,7 @@
     },
     "custom/notification": {
         "tooltip": true,
-        "format": "{icon}",
+        "format": "{icon} {text}",
         "format-icons": {
             "notification": "󱅫",
             "none": "󰂚",
