@@ -157,30 +157,30 @@ XTerm.vt100.faceName: Monospace:size=11:antialias=true
 XTerm.vt100.font: 7x13
 
 
-! TokyoNight colors for Xresources
+! Modus Vivendi colors, matching the Kitty theme.
 
-*background: #1a1b26
-*foreground: #c0caf5
+*background: #000000
+*foreground: #ffffff
 
-*Background: #1a1b26
-*Foreground: #c0caf5
+*Background: #000000
+*Foreground: #ffffff
 
 
-*color0: #15161e
-*color1: #f7768e
-*color2: #9ece6a
-*color3: #e0af68
-*color4: #7aa2f7
-*color5: #bb9af7
-*color6: #7dcfff
-*color7: #a9b1d6
+*color0: #000000
+*color1: #ff5f59
+*color2: #44bc44
+*color3: #d0bc00
+*color4: #2fafff
+*color5: #feacd0
+*color6: #00d3d0
+*color7: #a6a6a6
 
-*color8: #414868
-*color9: #f7768e
-*color10: #9ece6a
-*color11: #e0af68
-*color12: #7aa2f7
-*color13: #bb9af7
-*color14: #7dcfff
-*color15: #c0caf5
+*color8: #595959
+*color9: #ff7f9f
+*color10: #00c06f
+*color11: #fec43f
+*color12: #79a8ff
+*color13: #b6a0ff
+*color14: #6ae4b9
+*color15: #ffffff
 
