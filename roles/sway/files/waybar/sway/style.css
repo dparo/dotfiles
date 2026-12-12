@@ -35,14 +35,16 @@ tooltip {
     box-shadow: inset 0 -2px #8798a5;
 }
 
-#workspaces button.urgent {
-    color: #d29a9a;
-    box-shadow: inset 0 -2px #b87979;
-}
-
 #workspaces button:hover {
     background: #292929;
     color: #f0f0f0;
+}
+
+#workspaces button.urgent,
+#workspaces button.urgent:hover {
+    background: #322222;
+    color: #f2e4e4;
+    box-shadow: inset 0 -2px #b87979;
 }
 
 #mode {
