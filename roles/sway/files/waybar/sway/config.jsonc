@@ -5,7 +5,7 @@
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
     "modules-right": [
         "network", "memory", "cpu", "disk#root", "disk#home",
-        "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray"
+        "pulseaudio", "pulseaudio#microphone", "battery", "custom/notification", "clock", "tray"
     ],
     "custom/power": {
         "format": "",
@@ -74,6 +74,27 @@
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
         "tooltip-format": "Battery: {capacity}%",
         "states": { "warning": 25, "critical": 10 }
+    },
+    "custom/notification": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂚",
+            "dnd-notification": "󰂠",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂠",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "command -v swaync-client",
+        "exec": "swaync-client -swb",
+        "restart-interval": 5,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
     },
     "clock": {
         "format": "󰃰  {:%a %d %b  %H:%M}",
