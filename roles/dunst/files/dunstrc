@@ -20,39 +20,38 @@
     ##
     ## Icon themes with fallbacks
     ##
-    icon_size = 32
     enable_recursive_icon_lookup = true
-    icon_theme = Adwaita,breeze-dark,Numix,Yaru,Faenza,DMZ-White,Vanilla-DMZ
+    icon_theme = Adwaita
 
     min_icon_size = 32
-    max_icon_size = 40
+    max_icon_size = 64
     icon_corner_radius = 8
 
     markup = full
     corner_radius = 12
     ellipsize = end
 
-    ignore_newline = no
+    ignore_newline = false
 
     stack_duplicates = true
     hide_duplicate_count = false
 
-    show_indicators = yes
+    show_indicators = true
 
     # %a app name, %s summary, %b body
     format = "<span foreground='#7aa2f7'>%a</span>\n<b>%s</b>\n%b"
 
-    sort = yes
-    indicate_hidden = yes
+    sort = true
+    indicate_hidden = true
 
     alignment = left
     vertical_alignment = center
     show_age_threshold = -1
 
-    word_wrap = yes
+    word_wrap = true
 
     origin = bottom-right
-    offset = 20x20
+    offset = (20, 20)
 
     ### Notification card geometry
     width = (320, 420)
@@ -77,7 +76,7 @@
     monitor = 0
     follow = keyboard
 
-    sticky_history = yes
+    sticky_history = true
 
     # Extra spacing between text lines.
     line_height = 2
