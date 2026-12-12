@@ -1,0 +1,95 @@
+/* Charcoal surfaces and restrained urgency accents, matching Sway and Waybar. */
+* {
+    font-family: "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+.control-center {
+    background: #171717;
+    color: #ededed;
+    border: 1px solid #484c4f;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.notification-row {
+    outline: none;
+    margin: 4px 0;
+}
+
+.notification-row .notification-background,
+.notification-background {
+    background: transparent;
+}
+
+.notification {
+    background: #222222;
+    color: #ededed;
+    border: 1px solid #484c4f;
+    border-radius: 9px;
+    padding: 8px;
+}
+
+.notification.critical {
+    border-color: #b87979;
+}
+
+.notification.low {
+    border-color: #393d40;
+}
+
+.notification-content {
+    background: transparent;
+    padding: 6px;
+}
+
+.summary {
+    color: #f0f0f0;
+    font-weight: bold;
+}
+
+.body {
+    color: #dedede;
+}
+
+.time, .notification-group-headers {
+    color: #a8a8a8;
+}
+
+.close-button, .notification-action, .widget-title button {
+    background: #303030;
+    color: #ededed;
+    border: 1px solid #484c4f;
+    border-radius: 6px;
+}
+
+.close-button:hover, .notification-action:hover, .widget-title button:hover {
+    background: #39454c;
+}
+
+.widget-title {
+    color: #f0f0f0;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 4px 4px 10px;
+}
+
+.widget-dnd, .widget-inhibitors {
+    color: #dedede;
+    margin: 6px 4px;
+}
+
+.widget-dnd switch {
+    background: #363636;
+    border: 1px solid #565b5e;
+    border-radius: 20px;
+}
+
+.widget-dnd switch:checked {
+    background: #657985;
+}
+
+.widget-dnd switch slider {
+    background: #ededed;
+    border-radius: 20px;
+}

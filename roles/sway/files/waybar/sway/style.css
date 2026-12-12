@@ -50,16 +50,24 @@ tooltip {
     padding: 0 8px;
 }
 
-#network, #memory, #cpu, #disk, #pulseaudio, #battery, #clock, #tray {
+#network, #memory, #cpu, #disk, #pulseaudio, #battery, #custom-notification, #clock, #tray {
     padding: 0 7px;
 }
 
-#memory, #cpu, #disk, #pulseaudio, #battery, #clock, #tray {
+#memory, #cpu, #disk, #pulseaudio, #battery, #custom-notification, #clock, #tray {
     border-left: 1px solid #393d40;
 }
 
 #network {
     color: #b6c4ce;
+}
+
+#custom-notification.notification, #custom-notification.dnd-notification {
+    color: #b6c4ce;
+}
+
+#custom-notification.dnd-none, #custom-notification.dnd-notification {
+    color: #d0b596;
 }
 
 #clock {
