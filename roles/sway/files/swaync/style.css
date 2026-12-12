@@ -30,11 +30,17 @@
     padding: 8px;
 }
 
-.notification.critical {
+.notification-row .notification-background .notification.critical {
+    background: #261c1c;
     border-color: #b87979;
 }
 
-.notification.low {
+.notification-row .notification-background .notification.normal {
+    background: #1d1d1d;
+}
+
+.notification-row .notification-background .notification.low {
+    background: #171717;
     border-color: #393d40;
 }
 
