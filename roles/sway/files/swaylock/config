@@ -10,9 +10,9 @@ ring-color=8798a5
 line-uses-inside
 separator-color=00000000
 text-color=ededed
-key-hl-color=a3b2bd
-bs-hl-color=d0b596
-ring-ver-color=a3b2bd
-ring-wrong-color=b87979
+key-hl-color=55c8ff
+bs-hl-color=ffc078
+ring-ver-color=80d4ff
+ring-wrong-color=ff7f87
 inside-wrong-color=321f1fdd
 text-wrong-color=f2e4e4
