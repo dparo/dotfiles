@@ -67,11 +67,11 @@ tooltip {
     padding-right: 10px;
 }
 
-#memory.warning, #cpu.warning, #battery.warning {
+#memory.warning, #cpu.warning, #disk.warning, #battery.warning {
     color: #d0b596;
 }
 
-#memory.critical, #cpu.critical, #battery.critical, #network.disconnected {
+#memory.critical, #cpu.critical, #disk.critical, #battery.critical, #network.disconnected {
     color: #d29a9a;
 }
 
