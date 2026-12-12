@@ -50,7 +50,7 @@ entry {
 listview {
     columns: 1;
     lines: 8;
-    fixed-height: false;
+    fixed-height: true;
     scrollbar: false;
     spacing: 3px;
 }
