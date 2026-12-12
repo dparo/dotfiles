@@ -55,6 +55,10 @@ set $menu $rofi_cmd -show drun
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 # output * bg /usr/share/backgrounds/default.jxl fill
 output * bg "#000000" solid_color
+# Select exactly one wallpaper; the solid color above is the fallback.
+exec_always sh "$HOME/.config/sway/wallpaper.sh" grid
+# exec_always sh "$HOME/.config/sway/wallpaper.sh" diagonal
+# exec_always sh "$HOME/.config/sway/wallpaper.sh" gradient
 # output * bg /usr/local/share/wallpapers/Next/contents/images/Sub-Arctic-5120x2880.png fill
 # output * bg /usr/share/backgrounds/gnome/adwaita.jxl fill
 # output * bg /usr/share/backgrounds/gnome/adwaita-d.jxl fill
