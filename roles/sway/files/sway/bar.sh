@@ -1,4 +1,9 @@
-#!/usr/bin/env bash
+#!/bin/sh
 
-exec waybar -c "$HOME/.config/waybar-sway/config.jsonc" -s "$HOME/.config/waybar-sway/style.css"
-exec_always sh -c 'pkill -USR2 -u "$(id -u)" -x waybar'
+if pgrep -u "$(id -u)" -x waybar >/dev/null; then
+    pkill -USR2 -u "$(id -u)" -x waybar
+else
+    exec waybar -c "$HOME/.config/waybar-sway/config.jsonc" -s "$HOME/.config/waybar-sway/style.css"
+fi
+
+
