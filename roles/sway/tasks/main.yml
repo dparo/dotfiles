@@ -18,6 +18,9 @@
           - wl-clipboard
           - swaybg
           - swaylock
+          - grim
+          - ImageMagick
+          - jq
           - swayidle
           - sway-systemd
           - sway-wallpapers
@@ -44,8 +47,8 @@
 
     - name: Symlink swaylock config
       ansible.builtin.file:
-        src: "{{ role_path }}/files/sway"
-        dest: "{{ ansible_facts['user_dir'] }}/.config/sway"
+        src: "{{ role_path }}/files/swaylock"
+        dest: "{{ ansible_facts['user_dir'] }}/.config/swaylock"
         state: link
         force: true
 

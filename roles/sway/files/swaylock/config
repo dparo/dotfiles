@@ -1,10 +1,18 @@
-# The defaults below could be overridden in $XDG_CONFIG_HOME/swaylock/config
-#  (~/.config/swaylock/config).
-#
-# Image path supports environment variables and shell expansions,
-# e.g. image=$HOME/Pictures/default.png
-
-# image=/usr/share/backgrounds/default.jxl
-image=/usr/share/backgrounds/gnome/adwaita-d.jxl
+# A dark fallback is used if a screenshot cannot be captured.
+color=101112
 scaling=fill
-
+font=Noto Sans
+font-size=20
+indicator-radius=55
+indicator-thickness=5
+inside-color=171717dd
+ring-color=8798a5
+line-uses-inside
+separator-color=00000000
+text-color=ededed
+key-hl-color=a3b2bd
+bs-hl-color=d0b596
+ring-ver-color=a3b2bd
+ring-wrong-color=b87979
+inside-wrong-color=321f1fdd
+text-wrong-color=f2e4e4
