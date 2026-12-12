@@ -122,7 +122,7 @@ vim.diagnostic.config({
 })
 
 ---
-local theme = vim.env.NVIM_THEME or "tokyonight"
+local theme = vim.env.NVIM_THEME or "modus_themes"
 ---
 
 local theme_list = {
@@ -270,6 +270,7 @@ local theme_list = {
             vim.g.gruvbox_material_background = "hard"
         end,
     },
+    modus_themes = { repo = "miikanissi/modus-themes.nvim", colorscheme = 'modus_vivendi' },
 }
 
 ---
