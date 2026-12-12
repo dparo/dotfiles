@@ -1,4 +1,5 @@
 {
+    "position": "bottom",
     "height": 24,
     "spacing": 0,
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
