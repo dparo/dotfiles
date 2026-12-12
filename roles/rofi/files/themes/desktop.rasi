@@ -1,0 +1,102 @@
+/* A quiet command palette matched to the Sway desktop. */
+* {
+    background:      #171717;
+    surface:         #222222;
+    selected:        #39454c;
+    border:          #484c4f;
+    foreground:      #ededed;
+    muted:           #a8a8a8;
+    accent:          #b6c4ce;
+    urgent:          #d29a9a;
+    background-color: transparent;
+    text-color:      @foreground;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 640px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 10px;
+    background-color: @background;
+}
+
+mainbox {
+    padding: 16px;
+    spacing: 12px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+inputbar {
+    padding: 12px 14px;
+    spacing: 12px;
+    border: 1px;
+    border-color: @border;
+    border-radius: 7px;
+    background-color: @surface;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Search";
+    placeholder-color: @muted;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 3px;
+}
+
+element {
+    padding: 9px 12px;
+    spacing: 12px;
+    border-radius: 6px;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: @foreground;
+}
+
+element selected.urgent, element urgent {
+    text-color: @urgent;
+}
+
+element-icon {
+    size: 24px;
+    vertical-align: 0.5;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+mode-switcher {
+    spacing: 4px;
+}
+
+button {
+    padding: 7px 10px;
+    border-radius: 5px;
+    text-color: @muted;
+}
+
+button selected {
+    background-color: @surface;
+    text-color: @foreground;
+}
+
+message {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: @surface;
+}
