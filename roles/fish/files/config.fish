@@ -15,7 +15,7 @@ if status is-interactive
 
     # source "$HOME/opt/fzf/shell/key-bindings.fish"
 
-    fish_config theme choose tokyonight_storm
+    fish_config theme choose default
 
     set --erase --universal fish_key_bindings
 
