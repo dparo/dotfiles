@@ -21,7 +21,6 @@
           - grim
           - ImageMagick
           - jq
-          - fortune-mod
           - swayidle
           - sway-systemd
           - sway-wallpapers
