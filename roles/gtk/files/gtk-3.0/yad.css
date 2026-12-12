@@ -1,0 +1,37 @@
+/* Yad names its dialog window; keep these colors out of other GTK apps. */
+#yad-dialog-window {
+    background-color: #171717;
+    color: #ededed;
+}
+
+#yad-dialog-window label,
+#yad-dialog-window calendar {
+    color: #ededed;
+}
+
+#yad-dialog-window calendar,
+#yad-dialog-window entry,
+#yad-dialog-window textview,
+#yad-dialog-window treeview {
+    background-color: #222222;
+    color: #ededed;
+}
+
+#yad-dialog-window button {
+    background-image: none;
+    background-color: #292929;
+    color: #ededed;
+    border-color: #484c4f;
+}
+
+#yad-dialog-window button:hover {
+    background-color: #39454c;
+}
+
+#yad-dialog-window calendar:selected,
+#yad-dialog-window treeview:selected,
+#yad-dialog-window textview text selection,
+#yad-dialog-window entry selection {
+    background-color: #39454c;
+    color: #f0f0f0;
+}
