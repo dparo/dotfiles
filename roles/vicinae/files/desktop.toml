@@ -1,0 +1,22 @@
+[meta]
+name = "Desktop Charcoal"
+description = "A restrained dark theme for the Sway desktop."
+variant = "dark"
+inherits = "vicinae-dark"
+
+[colors.core]
+background = "#171717"
+secondary_background = "#222222"
+foreground = "#ededed"
+border = "#484c4f"
+accent = "#a3b2bd"
+
+[colors.accents]
+blue = "#a3b2bd"
+green = "#9bb9a3"
+magenta = "#bba5b6"
+orange = "#c9a887"
+purple = "#afa6bc"
+red = "#d29a9a"
+yellow = "#d0b596"
+cyan = "#a4bfbe"

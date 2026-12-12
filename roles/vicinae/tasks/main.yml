@@ -1,0 +1,30 @@
+---
+- name: Lazygit
+  tags:
+    - vicinae
+    - never
+  block:
+    - name: Install Vicinae (Terra Repository)
+      ansible.builtin.dnf:
+        name: vicinae
+        state: present
+      become: true
+
+    - name: Create Vicinae theme directory
+      ansible.builtin.file:
+        path: "{{ ansible_facts['user_dir'] }}/.local/share/vicinae/themes"
+        state: directory
+        mode: "0755"
+
+    - name: Link desktop theme
+      ansible.builtin.file:
+        src: "{{ role_path }}/files/desktop.toml"
+        dest: "{{ ansible_facts['user_dir'] }}/.local/share/vicinae/themes/desktop-charcoal.toml"
+        state: link
+
+    - name: Start Vicinae user service
+      ansible.builtin.systemd_service:
+        name: vicinae.service
+        scope: user
+        state: started
+        daemon_reload: true

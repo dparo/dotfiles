@@ -242,6 +242,7 @@
     - ghostty
     - st
     - rofi
+    - vicinae
     - xdg_terminal_exec
     - nautilus
     - dragon
