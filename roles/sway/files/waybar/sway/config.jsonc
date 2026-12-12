@@ -77,7 +77,20 @@
     },
     "clock": {
         "format": "󰃰  {:%a %d %b  %H:%M}",
-        "tooltip-format": "{:%A, %d %B %Y}"
+        "tooltip-format": "<tt>{calendar}</tt>\n\nScroll to change month · Click to open calendar",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#ededed'><b>{}</b></span>",
+                "weekdays": "<span color='#a3b2bd'><b>{}</b></span>",
+                "today": "<span color='#d0b596'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        },
+        "on-click": "yad --calendar --title='Waybar Calendar' --button='Close:0'"
     },
     "tray": {
         "icon-size": 14,
