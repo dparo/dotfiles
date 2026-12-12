@@ -54,11 +54,20 @@ set $menu $rofi_cmd -show drun
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
 # Requires: desktop-backgrounds-compat, swaybg, jxl-pixbuf-loader
 # output * bg /usr/share/backgrounds/default.jxl fill
-output * bg /usr/share/backgrounds/default-dark.jxl fill
+output * bg "#000000" solid_color
 # output * bg /usr/local/share/wallpapers/Next/contents/images/Sub-Arctic-5120x2880.png fill
 # output * bg /usr/share/backgrounds/gnome/adwaita.jxl fill
 # output * bg /usr/share/backgrounds/gnome/adwaita-d.jxl fill
 # output * bg /usr/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg fill
+
+# Quiet window chrome remains visible against black application backgrounds.
+#                     border  background text    indicator child_border
+client.focused          #8798a5 #24282b #f0f0f0 #8798a5   #8798a5
+client.focused_inactive #484848 #1b1b1b #c4c4c4 #484848   #484848
+client.unfocused        #383838 #161616 #a8a8a8 #383838   #383838
+client.urgent           #b87979 #322222 #f2e4e4 #b87979   #b87979
+client.placeholder      #383838 #161616 #a8a8a8 #383838   #383838
+client.background       #000000
 
 set $laptop eDP-1
 set $external HDMI-A-1

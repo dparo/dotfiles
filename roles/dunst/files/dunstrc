@@ -40,7 +40,7 @@
     show_indicators = yes
 
     # %a app name, %s summary, %b body
-    format = "<span foreground='#7aa2f7'>%a</span>\n<b>%s</b>\n%b"
+    format = "<span foreground='#a3b2bd'>%a</span>\n<b>%s</b>\n%b"
 
     sort = yes
     indicate_hidden = yes
@@ -71,7 +71,7 @@
     progress_bar_corner_radius = 3
     progress_bar_min_width = 150
     progress_bar_max_width = 392
-    highlight = "#7aa2f7"
+    highlight = "#a3b2bd"
 
     # Fallback monitor if follow is set to none.
     monitor = 0
@@ -91,7 +91,7 @@
     text_icon_padding = 12
 
     frame_width = 1
-    frame_color = "#414868"
+    frame_color = "#484848"
     separator_color = frame
 
     # Context-menu launcher
@@ -105,24 +105,24 @@
     mouse_right_click = close_all
 
 [urgency_low]
-    background = "#1f2335"
-    foreground = "#c0caf5"
-    frame_color = "#9ece6a"
-    highlight = "#9ece6a"
+    background = "#171717"
+    foreground = "#dedede"
+    frame_color = "#484848"
+    highlight = "#a3b2bd"
     timeout = 16
 
 [urgency_normal]
-    background = "#292e42"
-    foreground = "#c0caf5"
-    frame_color = "#7aa2f7"
-    highlight = "#7aa2f7"
+    background = "#1d1d1d"
+    foreground = "#ededed"
+    frame_color = "#565b5e"
+    highlight = "#a3b2bd"
     timeout = 16
 
 [urgency_critical]
-    background = "#3b2335"
-    foreground = "#f7768e"
-    frame_color = "#f7768e"
-    highlight = "#f7768e"
+    background = "#261c1c"
+    foreground = "#f2e4e4"
+    frame_color = "#b87979"
+    highlight = "#d29a9a"
     timeout = 0
 
 [appname=notify-osd]
