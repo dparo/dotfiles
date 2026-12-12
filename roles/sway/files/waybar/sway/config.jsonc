@@ -5,7 +5,7 @@
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
     "modules-right": [
         "network", "memory", "cpu", "disk#root", "disk#home",
-        "pulseaudio", "pulseaudio#microphone", "battery", "clock"
+        "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray"
     ],
     "custom/power": {
         "format": "",
@@ -20,56 +20,65 @@
         "format": "{}"
     },
     "network": {
-        "format-wifi": "Wi-Fi {essid} {signalStrength}%",
-        "format-ethernet": "ETH {ipaddr}",
-        "format-linked": "ETH linked",
-        "format-disconnected": "Network down",
+        "format-wifi": "󰖩  {essid} {signalStrength}%",
+        "format-ethernet": "󰈀  {ipaddr}",
+        "format-linked": "󰈀  linked",
+        "format-disconnected": "󰖪  down",
         "tooltip-format": "{ifname}: {ipaddr}"
     },
     "memory": {
         "interval": 5,
-        "format": "MEM {avail:0.1f}G",
+        "format": "󰍛  {avail:0.1f}G",
         "tooltip-format": "Available: {avail:0.1f} GiB / {total:0.1f} GiB",
         "states": { "warning": 80, "critical": 90 }
     },
     "cpu": {
         "interval": 5,
-        "format": "CPU {usage}%",
+        "format": "󰻠  {usage}%",
+        "tooltip-format": "CPU usage: {usage}%",
         "states": { "warning": 80, "critical": 90 }
     },
     "disk#root": {
         "paths": ["/"],
         "interval": 60,
-        "format": "/ {free}",
+        "format": "󰋊  / {free}",
         "tooltip-format": "Root: {free} free of {total}"
     },
     "disk#home": {
         "paths": ["/home"],
         "interval": 60,
-        "format": "HOME {free}",
+        "format": "󰋜  {free}",
         "tooltip-format": "Home: {free} free of {total}"
     },
     "pulseaudio": {
-        "format": "VOL {volume}%",
-        "format-muted": "VOL muted",
+        "format": "󰕾  {volume}%",
+        "format-muted": "󰝟  muted",
+        "tooltip-format": "Output volume: {volume}%",
         "on-click": "pavucontrol"
     },
     "pulseaudio#microphone": {
-        "format": "MIC {format_source}",
-        "format-muted": "MIC {format_source}",
+        "format": "󰍬  {format_source}",
+        "format-muted": "󰍬  {format_source}",
         "format-source": "{volume}%",
         "format-source-muted": "muted",
+        "tooltip-format": "Microphone: {format_source}",
         "on-click": "pavucontrol -t 4",
         "on-scroll-up": "pactl set-source-volume @DEFAULT_SOURCE@ +5%",
         "on-scroll-down": "pactl set-source-volume @DEFAULT_SOURCE@ -5%"
     },
     "battery": {
-        "format": "BAT {capacity}%",
-        "format-charging": "BAT {capacity}% +",
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "Battery: {capacity}%",
         "states": { "warning": 25, "critical": 10 }
     },
     "clock": {
-        "format": "{:%a %d %b  %H:%M}",
+        "format": "󰃰  {:%a %d %b  %H:%M}",
         "tooltip-format": "{:%A, %d %B %Y}"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8
     }
 }

@@ -50,8 +50,16 @@ tooltip {
     padding: 0 8px;
 }
 
-#network, #memory, #cpu, #disk, #pulseaudio, #battery, #clock {
+#network, #memory, #cpu, #disk, #pulseaudio, #battery, #clock, #tray {
     padding: 0 7px;
+}
+
+#memory, #cpu, #disk, #pulseaudio, #battery, #clock, #tray {
+    border-left: 1px solid #393d40;
+}
+
+#network {
+    color: #b6c4ce;
 }
 
 #clock {
