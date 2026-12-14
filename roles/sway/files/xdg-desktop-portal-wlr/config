@@ -1,3 +1,3 @@
 [screencast]
-exec_before=swaync-client --inhibitor-add "screencast"
-exec_after=swaync-client --inhibitor-remove "screencast"
+exec_before=sh "$HOME/.config/xdg-desktop-portal-wlr/screencast-notifications.sh" start
+exec_after=sh "$HOME/.config/xdg-desktop-portal-wlr/screencast-notifications.sh" stop
