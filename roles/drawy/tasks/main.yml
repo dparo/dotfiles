@@ -1,0 +1,13 @@
+---
+- name: Drawy
+  tags:
+    - drawy
+  block:
+    - name: Install (Fedora repository)
+      ansible.builtin.dnf:
+        name:
+          - drawy
+        state: present
+      become: True
+
+
