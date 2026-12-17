@@ -36,6 +36,7 @@
           - swappy # Wayland native snapshot editing tool, inspired by Snappy on macOS
           - noctalia
           - luciole-nightly
+          - ncdu # Ncurses Disk Usage
         state: present
       become: true
 
