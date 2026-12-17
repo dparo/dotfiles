@@ -89,9 +89,9 @@
         "tooltip-format": "Power profile: {profile}\nClick to cycle available profiles",
         "format-icons": {
             "default": "󰓅",
-            "performance": "<span foreground='#d0b596'>󰓅</span>",
-            "balanced": "<span foreground='#b6c4ce'>󰾅</span>",
-            "power-saver": "<span foreground='#a4b9a8'>󰌪</span>"
+            "performance": "<span foreground='#d0b596'>󰓅 PRF</span>",
+            "balanced": "<span foreground='#b6c4ce'>󰾅 BAL</span>",
+            "power-saver": "<span foreground='#a4b9a8'>󰌪 PWR</span>"
         }
     },
     "custom/notification": {
