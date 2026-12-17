@@ -24,12 +24,14 @@ if test -x /usr/local/bin/intune-fix-pwquality.sh; then
     # user="${2:-$USER}"
     #
     # mkdir -p /run/intune/"$uid"
+    # sudo chattr -i /run/intune/"$uid"/pwquality
     # touch /run/intune/"$uid"/pwquality
     # echo "password requisite pam_pwquality.so minlen=9 dcredit=1 lcredit=1 ocredit=1 ucredit=1" > /run/intune/"$uid"/pwquality
     #
     # chown -R "$user:$user" /run/intune/"$uid"
     # sudo chown root:root -- /run/intune/"$uid"/pwquality
     # sudo chmod 644 -- /run/intune/"$uid"/pwquality
+    # sudo chattr +i /run/intune/"$uid"/pwquality
 
 
     sudo /usr/local/bin/intune-fix-pwquality.sh "$(id -u)" "$USER"
