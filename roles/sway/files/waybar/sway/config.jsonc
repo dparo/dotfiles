@@ -32,7 +32,8 @@
         "interval": 5,
         "format": "󰍛  {avail:0.1f}G",
         "tooltip-format": "Available: {avail:0.1f} GiB / {total:0.1f} GiB",
-        "states": { "warning": 80, "critical": 85 }
+        "states": { "warning": 80, "critical": 85 },
+        "on-click": "foot htop --sort-key=PERCENT_MEM"
     },
     "cpu": {
         "interval": 5,
