@@ -37,6 +37,7 @@
           - noctalia
           - luciole-nightly
           - ncdu # Ncurses Disk Usage
+          - power-profiles-daemon # Makes power profiles handling available over D-Bus
         state: present
       become: true
 

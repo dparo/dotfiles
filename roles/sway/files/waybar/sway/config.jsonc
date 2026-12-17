@@ -5,7 +5,8 @@
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
     "modules-right": [
         "network", "memory", "cpu", "disk#root", "disk#home",
-        "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray", "custom/notification"
+        "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray",
+        "power-profiles-daemon", "custom/notification"
     ],
     "custom/power": {
         "format": "",
@@ -82,6 +83,16 @@
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
         "tooltip-format": "Battery: {capacity}%",
         "states": { "warning": 25, "critical": 10 }
+    },
+    "power-profiles-daemon": {
+        "format": " {icon} ",
+        "tooltip-format": "Power profile: {profile}\nClick to cycle available profiles",
+        "format-icons": {
+            "default": "󰓅",
+            "performance": "<span foreground='#d0b596'>󰓅</span>",
+            "balanced": "<span foreground='#b6c4ce'>󰾅</span>",
+            "power-saver": "<span foreground='#a4b9a8'>󰌪</span>"
+        }
     },
     "custom/notification": {
         "tooltip": true,
