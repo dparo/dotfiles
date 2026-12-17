@@ -57,7 +57,7 @@ if test "$AUTO_START_GRAPHICAL_SESSION" -eq 1 \
         if [ "$TERM" = "kmscon" ] || { [ -n "$XDG_VTNR" ] && [[ "$(tty)" == /dev/pts/* ]]; }; then
             exec kmscon-launch-gui start-sway
         else
-            exec sway
+            exec start-sway
         fi
     elif test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway ; then
         exec systemd-cat -t uwsm_start uwsm start hyprland.desktop
