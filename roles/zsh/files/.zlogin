@@ -38,8 +38,11 @@ if test -x /usr/local/bin/intune-fix-pwquality.sh; then
 fi
 
 
-
-AUTO_START_GRAPHICAL_SESSION=1
+if systemctl --quiet is-active display-manager.service 1>/dev/null 2>/dev/null; then
+    AUTO_START_GRAPHICAL_SESSION=0
+else
+    AUTO_START_GRAPHICAL_SESSION=1
+fi
 USE_WAYLAND=1
 
 
