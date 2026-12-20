@@ -38,8 +38,11 @@ if test -x /usr/local/bin/intune-fix-pwquality.sh; then
 fi
 
 
-
-AUTO_START_GRAPHICAL_SESSION=1
+if systemctl --quiet is-active display-manager.service 1>/dev/null 2>/dev/null; then
+    AUTO_START_GRAPHICAL_SESSION=0
+else
+    AUTO_START_GRAPHICAL_SESSION=1
+fi
 USE_WAYLAND=1
 
 
@@ -57,7 +60,7 @@ if test "$AUTO_START_GRAPHICAL_SESSION" -eq 1 \
         if [ "$TERM" = "kmscon" ] || { [ -n "$XDG_VTNR" ] && [[ "$(tty)" == /dev/pts/* ]]; }; then
             exec kmscon-launch-gui start-sway
         else
-            exec sway
+            exec start-sway
         fi
     elif test "$USE_WAYLAND" -eq 1 && test -x /usr/bin/start-sway ; then
         exec systemd-cat -t uwsm_start uwsm start hyprland.desktop
