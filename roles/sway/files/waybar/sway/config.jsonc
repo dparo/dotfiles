@@ -4,7 +4,7 @@
     "spacing": 0,
     "modules-left": ["custom/power", "sway/workspaces", "sway/mode"],
     "modules-right": [
-        "network", "memory", "cpu", "disk#root", "disk#home",
+        "network", "bluetooth", "memory", "cpu", "disk#root", "disk#home",
         "pulseaudio", "pulseaudio#microphone", "battery", "clock", "tray",
         "power-profiles-daemon", "custom/notification"
     ],
@@ -28,6 +28,21 @@
         "tooltip-format": "{ifname}: {ipaddr}",
         "on-click": "foot nmtui connect",
         "on-click-right": "nm-connection-editor"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "<span foreground='#999999'>󰂲</span>",
+        "format-off": "<span foreground='#999999'>󰂲</span>",
+        "format-on": "󰂯",
+        "format-connected": "󰂱 {num_connections}",
+        "format-no-controller": "",
+        "tooltip-format-on": "Bluetooth on\nLeft-click: manage · Right-click: turn off",
+        "tooltip-format-off": "Bluetooth off\nLeft-click: manage · Right-click: turn on",
+        "tooltip-format-disabled": "Bluetooth disabled",
+        "tooltip-format-connected": "Connected devices:\n{device_enumerate}\nLeft-click: manage · Right-click: turn off",
+        "tooltip-format-enumerate-connected": "• {device_alias}",
+        "on-click": "if command -v blueman-manager >/dev/null; then blueman-manager; else foot bluetoothctl; fi",
+        "on-click-right": "if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off; else bluetoothctl power on; fi"
     },
     "memory": {
         "interval": 5,
