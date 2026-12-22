@@ -26,6 +26,8 @@ vim.o.listchars = "tab:→ ,trail:·,extends:↷,precedes:↶" -- eol:↵,
 
 vim.o.statusline = "%f %h%w%m%r%=%y %{&fileformat} %{&fileencoding?&fileencoding:&encoding}    %-14.(%l,%c%V%) %P"
 
+vim.o.follow = true -- Enableds multicursor follow-mode: cursor relative motions performed by the primary cursor, cascade to all cursors.
+
 vim.o.swapfile = false
 vim.o.backup = false
 vim.o.undofile = true
