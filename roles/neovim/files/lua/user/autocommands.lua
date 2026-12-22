@@ -191,3 +191,9 @@ core.utils.augroup("USER_GENERIC", {
         { pattern = vim.env.HOME .. "/.local/share/chezmoi/src/*", command = [[! chezmoi apply --source-path "%"]] },
     },
 })
+
+vim.api.nvim_create_autocmd("BufEnter", {
+  callback = function()
+    vim.bo.follow = true -- Enables multicursor follow-mode: cursor relative motions performed by the primary cursor, cascade to all cursors.
+  end,
+})
