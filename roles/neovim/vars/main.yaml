@@ -10,7 +10,8 @@ mason_dependencies:
   - lua-language-server
   - bash-language-server
   - pyre
-  - pyright
+  # - pyright
+  - ty
   - mypy
   - debugpy
   # - yapf

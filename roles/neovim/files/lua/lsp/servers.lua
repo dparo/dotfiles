@@ -17,21 +17,26 @@ M.list = {
     ----- Python: Pyright seems the best performant and modern solution
     -- { name = 'pylsp', config = {} },
     -- { name = 'jedi_language_server', config = {} },
+    -- {
+    --     name = "pyright",
+    --     config = {
+    --         pyright = {
+    --             autoImportCompletion = true,
+    --             disableOrganizeImports = false,
+    --         },
+    --         python = {
+    --             analysis = {
+    --                 autoSearchPaths = true,
+    --                 diagnosticMode = "openFilesOnly",
+    --                 useLibraryCodeForTypes = true,
+    --                 typeCheckingMode = "strict",
+    --             },
+    --         },
+    --     },
+    -- },
     {
-        name = "pyright",
+        name = "ty",
         config = {
-            pyright = {
-                autoImportCompletion = true,
-                disableOrganizeImports = false,
-            },
-            python = {
-                analysis = {
-                    autoSearchPaths = true,
-                    diagnosticMode = "openFilesOnly",
-                    useLibraryCodeForTypes = true,
-                    typeCheckingMode = "strict",
-                },
-            },
         },
     },
 
