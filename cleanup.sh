@@ -101,3 +101,25 @@ find /home/dparo/.cache/nvim/nvim/undo -type f -mtime +90 -delete
 
 cleanup_intellij_idea_old_dirs --delete
 
+
+links=$(find "$HOME/.config" -xtype l -print)
+
+if [[ -z "$links" ]]; then
+    echo "No dangling symlinks found."
+    exit 0
+fi
+
+echo "Dangling symlinks found:"
+echo "$links"
+echo
+
+read -r -p "Delete these symlinks? [y/N] " answer
+
+if [[ "$answer" =~ ^[Yy]$ ]]; then
+    find "$HOME/.config" -xtype l -delete
+    echo "Dangling symlinks deleted."
+else
+    echo
+    echo "You can delete them later with:"
+    echo "find ~/.config -xtype l -delete"
+fi
