@@ -15,24 +15,28 @@
         state: present
       become: true
 
-      # TODO: REmove
-      # akonadi-calendar
-      # akonadi-contacts
-      # akonadi-import-wizard
-      # akonadi-mime
-      # akonadi-search
-      # akonadi-server
-      # akonadi-server-mysql
-      # PackageKit
-      # PackageKit-command-not-found
-      # plasma-discover
-      # plasma-discover-flatpak
-      # plasma-discover-kns
-      # plasma-discover-libs
-      # plasma-discover-notifier
-      # plasma-discover-offline-updates
-      # kdeconnect
-      # kdeconnectd
+    - name: Remove unwanted KDE Plasma applications
+      ansible.builtin.dnf:
+        name:
+          - akonadi-calendar
+          - akonadi-contacts
+          - akonadi-import-wizard
+          - akonadi-mime
+          - akonadi-search
+          - akonadi-server
+          - akonadi-server-mysql
+          - PackageKit
+          - PackageKit-command-not-found
+          - plasma-discover
+          - plasma-discover-flatpak
+          - plasma-discover-kns
+          - plasma-discover-libs
+          - plasma-discover-notifier
+          - plasma-discover-offline-updates
+          - kdeconnect
+          - kdeconnectd
+        state: absent
+      become: true
 
     # TODO: Prefer to switch over to `kwriteconfig6` command line instead of versioning noisfy configuration files of Plasma
     - name: Symlink config
@@ -49,6 +53,30 @@
         - kscreenlockerrc
         - kglobalshortcutsrc
         - plasmakeyboardrc
+
+    - name: Disable automatic suspend and hibernation on AC
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/powerdevilrc"
+        values:
+          - group: AC
+            key: SuspendAndShutdown/AutoSuspendAction
+            value: "0"
+
+    - name: Disable automatic suspend and hibernation on battery
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/powerdevilrc"
+        values:
+          - group: Battery
+            key: SuspendAndShutdown/AutoSuspendAction
+            value: "0"
+
+    - name: Disable automatic suspend and hibernation on low battery
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/powerdevilrc"
+        values:
+          - group: LowBattery
+            key: SuspendAndShutdown/AutoSuspendAction
+            value: "0"
 
     - name: Configure Plasma keyboard settings
       community.general.kdeconfig:
