@@ -52,7 +52,15 @@
         - plasma-org.kde.plasma.desktop-appletsrc
         - kscreenlockerrc
         - kglobalshortcutsrc
-        - plasmakeyboardrc
+
+
+    - name: Set Adwaita cursor theme
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/kcminputrc"
+        values:
+          - group: Mouse
+            key: cursorTheme
+            value: Adwaita
 
     - name: Disable automatic suspend and hibernation on AC
       community.general.kdeconfig:
@@ -100,3 +108,34 @@
           - group: Layout
             key: ResetOldOptions
             bool_value: true
+
+    - name: Disable keyboard diacritics popup
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/plasmakeyboardrc"
+        values:
+          - group: General
+            key: diacriticsPopupEnabled
+            value: "false"
+
+    - name: Disable Baloo file indexing
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/baloofilerc"
+        values:
+          - group: Basic Settings
+            key: Indexing-Enabled
+            value: "false"
+
+    - name: Disable Baloo indexer
+      ansible.builtin.command:
+        argv:
+          - balooctl6
+          - disable
+      changed_when: false
+
+    - name: Disable Plasma virtual keyboard
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/kwinrc"
+        values:
+          - group: Wayland
+            key: VirtualKeyboard
+            value: "none"
