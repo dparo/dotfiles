@@ -1,3 +1,7 @@
 ---
 plasma_keyboard_repeat_delay: 300
 plasma_keyboard_repeat_rate: 30
+plasma_global_shortcuts:
+  - group: kwin
+    key: Window Close
+    value: "Alt+F4\\tMeta+Q,Alt+F4,Close Window"
