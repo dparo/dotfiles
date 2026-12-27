@@ -34,6 +34,7 @@
       # kdeconnect
       # kdeconnectd
 
+    # TODO: Prefer to switch over to `kwriteconfig6` command line instead of versioning noisfy configuration files of Plasma
     - name: Symlink config
       ansible.builtin.file:
         src: "{{ role_path }}/files/config/{{item}}"
@@ -46,7 +47,28 @@
         - plasmarc
         - plasma-org.kde.plasma.desktop-appletsrc
         - kscreenlockerrc
-        - kcminputrc
-        - kxkbrc
         - kglobalshortcutsrc
         - plasmakeyboardrc
+
+    - name: Configure Plasma keyboard settings
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/kcminputrc"
+        values:
+          - group: Keyboard
+            key: RepeatDelay
+            value: "{{ plasma_keyboard_repeat_delay | string }}"
+
+          - group: Keyboard
+            key: RepeatRate
+            value: "{{ plasma_keyboard_repeat_rate | string }}"
+
+    - name: Configure XKB keyboard options
+      community.general.kdeconfig:
+        path: "{{ ansible_facts['user_dir'] }}/.config/kxkbrc"
+        values:
+          - group: Layout
+            key: Options
+            value: "caps:none,compose:ralt"
+          - group: Layout
+            key: ResetOldOptions
+            bool_value: true
